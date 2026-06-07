@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>💙 Long-Distance Gacha</title>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Baloo+2:wght@700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{width:100%;min-height:100vh;overflow-x:hidden;touch-action:pan-y;}
+
+/* ── BACKGROUND ── */
+body{
+  background: #1a0f2e;
+  font-family:'Baloo 2',cursive;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;
+  padding:10px 8px 30px;
+  position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(120,80,220,0.25) 0%,transparent 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(255,100,160,0.18) 0%,transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(0,180,255,0.08) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.star{position:absolute;background:white;border-radius:50%;
+  animation:twinkle var(--d,3s) ease-in-out infinite var(--delay,0s);opacity:var(--o,.6);}
+@keyframes twinkle{0%,100%{opacity:var(--o,.6);transform:scale(1);}50%{opacity:.08;transform:scale(.4);}}
+
+/* ── GAME WRAPPER ── */
+.game{
+  position:relative;z-index:10;
+  display:flex;flex-direction:column;align-items:center;
+  width:100%;max-width:340px;
+}
+
+.cabinet{
+  position:relative;
+  width:100%;
+}
+
+/* ── ANTENNAS ── */
+.antennas{
+  position:relative;
+  display:flex;justify-content:space-between;
+  padding:0 22%;
+  height:42px;z-index:12;pointer-events:none;
+}
+.ant{display:flex;flex-direction:column;align-items:center;}
+.ant-ball{
+  width:16px;height:16px;border-radius:50%;
+  flex-shrink:0;position:relative;z-index:2;
+  animation:antBlink var(--ab,2s) ease-in-out infinite var(--ad,0s);
+}
+.ant-ball.y{
+  background:radial-gradient(circle at 35% 30%,#fff7a0,#ffd600,#b89000);
+  box-shadow:0 0 12px #ffd600,0 0 4px #fff7a0,inset 0 -2px 4px rgba(0,0,0,0.25);
+  --ab:1.8s;--ad:0s;
+}
+.ant-ball.p{
+  background:radial-gradient(circle at 35% 30%,#ffc0e0,#ff6eb4,#b8005a);
+  box-shadow:0 0 12px #ff6eb4,0 0 4px #ffc0e0,inset 0 -2px 4px rgba(0,0,0,0.25);
+  --ab:1.8s;--ad:.9s;
+}
+@keyframes antBlink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.7);}}
+.ant-stick{
+  width:5px;border-radius:3px 3px 0 0;margin-top:-1px;
+  background:linear-gradient(180deg,var(--sc1),var(--sc2));
+  box-shadow:0 0 6px var(--sg);
+  height:28px;
+}
+.ant-stick.y{--sc1:#fffac0;--sc2:#a07800;--sg:rgba(255,214,0,.4);}
+.ant-stick.p{--sc1:#ffd0e8;--sc2:#880038;--sg:rgba(255,110,180,.4);}
+
+/* ── MACHINE HEAD — clay only on the shape, NOT on text ── */
+.machine-head{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(255,255,255,0.12) 0%,transparent 40%),
+    radial-gradient(ellipse at 75% 70%, rgba(0,0,0,0.08) 0%,transparent 35%),
+    radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.06) 0%,transparent 60%),
+    linear-gradient(160deg,#b8a8ff 0%,#8a7de8 40%,#6a5ec8 100%);
+  border-radius:28px 28px 0 0;
+  border:0;
+  padding:10px 16px 9px;
+  text-align:center;
+  box-shadow:
+    0 6px 0 #4a3aaa,
+    4px 0 0 #5a4aba,
+    -4px 0 0 #5a4aba,
+    0 -3px 0 #c0b0ff,
+    inset 0 3px 8px rgba(255,255,255,0.18),
+    inset 0 -3px 6px rgba(0,0,0,0.15),
+    0 0 0 3px #3a2888;
+  /* NO clay filter here — keep text crisp */
+  z-index:5;
+}
+.head-title{
+  font-family:'Chewy',cursive;
+  font-size:clamp(.95rem,4vw,1.18rem);
+  color:#fff7e0;
+  text-shadow:0 2px 0 #3a2888,0 0 12px rgba(255,224,100,.5);
+  letter-spacing:2px;line-height:1.1;
+}
+.bulbs{
+  display:flex;justify-content:center;gap:7px;margin-top:5px;
+}
+.bulb{
+  width:9px;height:9px;border-radius:50%;
+  box-shadow:0 2px 0 rgba(0,0,0,0.35),inset 0 -1px 3px rgba(0,0,0,.25),inset 0 1px 3px rgba(255,255,255,.5);
+  animation:bulbFlash 1.3s ease-in-out infinite;
+}
+.bulb:nth-child(1){background:#ff8fd0;box-shadow:0 0 6px #ff6eb4,0 2px 0 #a0004a;animation-delay:0s;}
+.bulb:nth-child(2){background:#fff07a;box-shadow:0 0 6px #ffd600,0 2px 0 #907000;animation-delay:.17s;}
+.bulb:nth-child(3){background:#80ffda;box-shadow:0 0 6px #00f5c8,0 2px 0 #006040;animation-delay:.34s;}
+.bulb:nth-child(4){background:#ffb87a;box-shadow:0 0 6px #ff9c54,0 2px 0 #904000;animation-delay:.51s;}
+.bulb:nth-child(5){background:#d09aff;box-shadow:0 0 6px #c57bff,0 2px 0 #600090;animation-delay:.68s;}
+.bulb:nth-child(6){background:#7adcff;box-shadow:0 0 6px #00c3ff,0 2px 0 #006090;animation-delay:.85s;}
+.bulb:nth-child(7){background:#ff8fd0;box-shadow:0 0 6px #ff6eb4,0 2px 0 #a0004a;animation-delay:1.02s;}
+@keyframes bulbFlash{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.2;transform:scale(.6);}}
+
+/* ── MACHINE BODY WRAPPER ── */
+.body-wrap{
+  position:relative;
+  clip-path:polygon(3% 0%, 97% 0%, 100% 100%, 0% 100%);
+}
+
+/* ── GLASS WINDOW ── */
+.glass-window{
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(160,200,255,0.1) 0%,transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(100,80,200,0.12) 0%,transparent 45%),
+    linear-gradient(180deg,rgba(8,16,50,0.97) 0%,rgba(4,10,36,0.99) 100%);
+  border-left:5px solid #4a3aaa;
+  border-right:5px solid #4a3aaa;
+  position:relative;overflow:hidden;
+}
+.glass-window::before{
+  content:'';position:absolute;
+  top:0;left:8%;width:18%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);
+  animation:glassShimmer 7s ease-in-out infinite 2s;
+  pointer-events:none;z-index:22;
+}
+@keyframes glassShimmer{0%{transform:translateX(0);}100%{transform:translateX(500%);}}
+.glass-window::after{
+  content:'';position:absolute;inset:0;
+  box-shadow:inset 0 0 40px rgba(30,80,255,0.1),inset 0 0 0 2px rgba(100,160,255,0.1);
+  pointer-events:none;z-index:21;
+}
+
+.body-wrap::before,.body-wrap::after{
+  content:'';position:absolute;top:0;bottom:0;width:10px;z-index:30;pointer-events:none;
+}
+.body-wrap::before{
+  left:0;
+  background:linear-gradient(90deg,#4a3aaa,#6a5ec8);
+}
+.body-wrap::after{
+  right:0;
+  background:linear-gradient(270deg,#4a3aaa,#6a5ec8);
+}
+
+/* ── STICKERS ── */
+.stickers{position:absolute;inset:0;pointer-events:none;z-index:18;overflow:hidden;}
+.stk{
+  position:absolute;font-size:1.1rem;line-height:1;user-select:none;
+  animation:stkWobble var(--sw,4s) ease-in-out infinite var(--sd,0s);
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));
+}
+@keyframes stkWobble{0%,100%{transform:rotate(var(--r,0deg)) scale(1);}50%{transform:rotate(calc(var(--r,0deg)+7deg)) scale(1.1);}}
+
+/* ── CLAW ZONE — claw above capsules ── */
+.claw-area{
+  position:relative;height:95px;overflow:visible; /* overflow:visible so claw can reach down */
+  background:linear-gradient(180deg,rgba(0,6,28,.9) 0%,rgba(0,3,15,.4) 100%);
+  border-bottom:2px dashed rgba(100,150,255,.18);
+  z-index:20; /* claw area sits above capsule grid */
+}
+.claw-rail{
+  position:absolute;top:8px;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,transparent 2%,#3060d0 15%,#00c3ff 50%,#3060d0 85%,transparent 98%);
+  border-radius:3px;box-shadow:0 0 10px #00c3ff;
+}
+.claw-rail::before,.claw-rail::after{
+  content:'';position:absolute;top:-4px;
+  width:12px;height:12px;
+  background:radial-gradient(circle at 35% 30%,#7ff0ff,#00c3ff,#0080a0);
+  border-radius:50%;box-shadow:0 0 8px #00c3ff,0 2px 0 rgba(0,0,0,.4);
+}
+.claw-rail::before{left:8%;}
+.claw-rail::after{right:8%;}
+
+/* Claw wrapper — positioned relative to glass-window, not claw-area */
+.claw-wrapper{
+  position:absolute;top:0;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+  transition:left .6s cubic-bezier(.4,0,.2,1);
+  z-index:25; /* above capsule grid z-index:5 */
+  pointer-events:none;
+}
+.claw-cable{
+  width:3px;
+  background:linear-gradient(180deg,#00c3ff,rgba(0,195,255,.35));
+  transition:height .5s cubic-bezier(.4,0,.2,1);
+  height:14px;
+  box-shadow:0 0 5px #00c3ff;
+}
+.claw-head{position:relative;width:32px;height:18px;}
+.claw-body{
+  position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:20px;height:12px;
+  background:linear-gradient(180deg,#a0d8ff,#1e6fff);
+  border-radius:4px 4px 0 0;
+  box-shadow:0 0 8px rgba(0,195,255,.7),0 3px 0 #0030a0;
+}
+.claw-arm{
+  position:absolute;bottom:0;width:3px;height:16px;
+  background:linear-gradient(180deg,#00c3ff,#1060d0);
+  border-radius:0 0 3px 3px;transform-origin:top center;
+  box-shadow:0 0 4px #00c3ff;transition:transform .3s ease;
+}
+.claw-arm.left{left:2px;transform:rotate(25deg);}
+.claw-arm.mid{left:50%;transform:translateX(-50%);}
+.claw-arm.right{right:2px;transform:rotate(-25deg);}
+.claw-head.grabbing .claw-arm.left{transform:rotate(52deg);}
+.claw-head.grabbing .claw-arm.right{transform:rotate(-52deg);}
+
+/* ── CAPSULE GRID — below claw wrapper ── */
+.capsule-area{
+  padding:10px 10px 6px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  position:relative;z-index:5;
+  background:
+    linear-gradient(0deg,rgba(0,0,80,0.35) 0%,transparent 30%);
+}
+.capsule{
+  position:relative;cursor:pointer;
+  transition:transform .2s;z-index:5;
+}
+.capsule:hover:not(.grabbed):not(.empty){transform:translateY(-3px) scale(1.08);}
+.capsule-inner{width:100%;aspect-ratio:1;position:relative;border-radius:50%;overflow:visible;}
+.capsule-svg{width:100%;height:100%;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5)) drop-shadow(0 1px 0px rgba(255,255,255,.08));transition:filter .2s;}
+.capsule:hover:not(.grabbed):not(.empty) .capsule-svg{filter:drop-shadow(0 5px 12px rgba(255,255,255,.3)) drop-shadow(0 1px 0px rgba(255,255,255,.08));}
+.capsule.empty .capsule-svg{opacity:.12;}
+.capsule.empty{cursor:default;}
+.capsule.grabbed{pointer-events:none;}
+.capsule-sparkle{
+  position:absolute;top:-3px;right:-3px;
+  font-size:.65rem;pointer-events:none;
+  animation:spkl 2s ease-in-out infinite;
+}
+@keyframes spkl{0%,100%{transform:translateY(0) scale(1);opacity:1;}50%{transform:translateY(-4px) scale(1.3);opacity:.5;}}
+
+/* ── PRIZE CHUTE ── */
+.chute-row{
+  display:flex;flex-direction:column;align-items:flex-end;
+  padding:3px 10px 0;position:relative;z-index:5;
+}
+.chute-lbl{
+  font-family:'Chewy',cursive;font-size:.58rem;
+  color:rgba(100,200,255,.55);letter-spacing:2px;
+  padding-bottom:3px;text-align:right;
+}
+.prize-slot{
+  width:56px;height:32px;
+  background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(5,15,60,.85));
+  border:2px solid #4a3aaa;border-top:none;
+  border-radius:0 0 10px 10px;position:relative;
+  box-shadow:0 4px 16px rgba(0,195,255,.25),inset 0 4px 12px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.prize-slot::before{
+  content:'♡';position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(0,195,255,.25);font-size:1rem;
+}
+
+/* ── MACHINE BASE — clay on shape only ── */
+.machine-base{
+  background:
+    radial-gradient(ellipse at 25% 35%, rgba(255,255,255,.1) 0%,transparent 40%),
+    radial-gradient(ellipse at 70% 65%, rgba(0,0,0,.1) 0%,transparent 35%),
+    linear-gradient(160deg,#b8a8ff 0%,#8a7de8 40%,#6a5ec8 100%);
+  border-radius:0 0 24px 24px;
+  padding:12px 16px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  box-shadow:
+    0 8px 0 #3a2888,
+    4px 0 0 #5a4aba,
+    -4px 0 0 #5a4aba,
+    inset 0 3px 8px rgba(255,255,255,.15),
+    inset 0 -3px 6px rgba(0,0,0,.2),
+    0 0 0 3px #3a2888;
+  /* NO clay filter — keeps text and controls crisp */
+  position:relative;
+}
+
+/* ── COUNTER — no clay filter ── */
+.counter{
+  background:#0a0620;
+  border:2px solid #6a5ec8;border-radius:8px;
+  padding:4px 10px;text-align:center;min-width:52px;
+  box-shadow:inset 0 0 8px rgba(100,80,200,.3),0 2px 0 #3a2888;
+}
+.counter .lbl{
+  font-family:'Chewy',cursive;font-size:.48rem;
+  color:#a090e0;letter-spacing:2px;display:block;
+}
+.counter .val{
+  font-size:1.2rem;color:#80ffda;
+  text-shadow:0 0 8px #00f5c8;font-weight:bold;display:block;
+  font-family:'Courier New',monospace;
+}
+
+/* ── JOYSTICK — arcade button style ── */
+.joy-area{display:flex;flex-direction:column;align-items:center;gap:4px;}
+
+.joy-base{
+  width:70px;height:70px;
+  background:none;border:none;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;cursor:pointer;user-select:none;
+  transition:transform .12s ease, filter .12s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  padding:0;
+  filter:drop-shadow(0 4px 0 #0e0920) drop-shadow(0 0 16px rgba(140,100,255,.65));
+}
+.joy-base:active{transform:scale(.88) translateY(3px);filter:drop-shadow(0 1px 0 #0e0920) drop-shadow(0 0 8px rgba(140,100,255,.4));}
+.joy-base.disabled{opacity:.4;cursor:not-allowed;pointer-events:none;}
+
+/* The SVG button face */
+.joy-base svg{width:70px;height:70px;display:block;}
+
+/* Tick marks that rotate around the button */
+.joy-ticks{
+  position:absolute;inset:0;border-radius:50%;
+  animation:joyTickSpin 8s linear infinite;
+  pointer-events:none;
+}
+@keyframes joyTickSpin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.joy-base.active .joy-ticks,.joy-base:active .joy-ticks{animation-play-state:paused;}
+
+/* Centre oval depresses on click */
+.joy-oval{
+  transition:transform .12s ease, opacity .12s ease;
+}
+.joy-base:active .joy-oval,.joy-base.active .joy-oval{
+  transform:scale(.93);opacity:.85;
+}
+
+/* ── RESET BUTTON — matches counter size ── */
+.rst-btn{
+  min-width:52px;
+  height:auto;
+  border-radius:8px;
+  padding:4px 10px;
+  background:
+    radial-gradient(circle at 35% 28%, rgba(255,255,255,.22) 0%, transparent 50%),
+    linear-gradient(160deg,#7adcff,#00c3ff,#0070a8);
+  border:0;
+  color:#001a30;
+  font-family:'Chewy',cursive;font-size:.48rem;letter-spacing:2px;
+  cursor:pointer;
+  box-shadow:
+    0 2px 0 #004870,
+    inset 0 2px 5px rgba(255,255,255,.25),
+    0 0 0 2px #003555,
+    0 0 8px rgba(0,195,255,.4);
+  transition:all .15s ease;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  line-height:1.1;
+  text-align:center;
+}
+.rst-btn:hover{transform:scale(1.06);box-shadow:0 2px 0 #004870,inset 0 2px 5px rgba(255,255,255,.25),0 0 0 2px #003555,0 0 16px rgba(0,195,255,.65);}
+.rst-btn:active{transform:translateY(2px) scale(.97);box-shadow:0 0px 0 #004870,inset 0 2px 5px rgba(255,255,255,.25),0 0 0 2px #003555;}
+
+/* ── STATUS — no clay filter ── */
+.status{
+  width:100%;text-align:center;margin-top:7px;min-height:22px;
+  position:relative;z-index:10;
+}
+.status-txt{
+  font-family:'Chewy',cursive;font-size:.88rem;
+  color:#b0d0ff;
+  text-shadow:0 0 8px rgba(0,195,255,.4);
+  animation:sPop .3s ease;letter-spacing:.5px;
+}
+@keyframes sPop{from{transform:scale(.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* ── "open capsule" wiggle reminder ── */
+.prize-slot.pulse-reminder{
+  animation:prizeWiggle 0.5s ease-in-out infinite;
+}
+@keyframes prizeWiggle{
+  0%,100%{transform:rotate(0deg);}
+  25%{transform:rotate(-5deg);}
+  75%{transform:rotate(5deg);}
+}
+
+/* ── MODAL — no clay filter on card or text ── */
+.modal-bg{
+  position:fixed;inset:0;
+  background:rgba(4,2,18,.9);
+  z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+  backdrop-filter:blur(8px);
+  padding:12px;
+}
+.modal-bg.on{opacity:1;pointer-events:all;}
+.modal-card{
+  background:
+    radial-gradient(ellipse at 25% 25%, rgba(255,255,255,.09) 0%,transparent 50%),
+    radial-gradient(ellipse at 75% 75%, rgba(0,0,0,.1) 0%,transparent 45%),
+    linear-gradient(145deg,#c8b8ff 0%,#a090e8 40%,#8070d0 100%);
+  border:0;
+  border-radius:28px;
+  padding:22px 20px 20px;
+  max-width:300px;width:100%;
+  text-align:center;
+  box-shadow:
+    0 10px 0 #4a3888,
+    0 -3px 0 #d0c0ff,
+    4px 0 0 #7060c0,
+    -4px 0 0 #7060c0,
+    inset 0 4px 10px rgba(255,255,255,.18),
+    inset 0 -4px 8px rgba(0,0,0,.2),
+    0 0 0 3px #3a2878,
+    0 20px 50px rgba(0,0,0,.7);
+  /* NO clay filter — keeps popup text crisp */
+  position:relative;
+  transform:scale(.6) translateY(40px);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-bg.on .modal-card{transform:scale(1) translateY(0);}
+
+.modal-card::before,.modal-card::after{
+  content:'';position:absolute;top:-12px;
+  width:30px;height:30px;border-radius:50% 50% 40% 40%;
+  background:linear-gradient(160deg,#d0c0ff,#9080e0);
+  box-shadow:0 -3px 0 #4a3888,0 0 0 2px #3a2878;
+}
+.modal-card::before{left:20px;}
+.modal-card::after{right:20px;}
+
+.modal-cap{width:80px;height:80px;margin:0 auto 10px;
+  animation:capSpin .6s cubic-bezier(.34,1.56,.64,1) .2s both;}
+@keyframes capSpin{from{transform:scale(0) rotate(-30deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}
+
+/* Fancy modal title using Playfair Display italic */
+.modal-title{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1.5rem;
+  color:#fff8e0;
+  text-shadow:0 2px 8px rgba(200,150,255,.6);
+  letter-spacing:1px;margin-bottom:3px;
+}
+.modal-hearts{font-size:.9rem;letter-spacing:4px;margin-bottom:12px;
+  animation:hIn .4s cubic-bezier(.34,1.56,.64,1) .4s both;}
+@keyframes hIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+.modal-box{
+  background:rgba(0,0,0,.22);
+  border:1.5px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:14px 16px 12px;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.modal-box::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,150,200,.06),rgba(150,100,255,.06),transparent);
+  pointer-events:none;
+}
+.act-num{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:2.6rem;
+  color:rgba(255,255,255,.1);
+  position:absolute;top:2px;right:10px;line-height:1;pointer-events:none;
+}
+.act-icon{font-size:2rem;margin-bottom:5px;display:block;
+  animation:iIn .4s cubic-bezier(.34,1.56,.64,1) .5s both;}
+@keyframes iIn{from{transform:scale(0);}to{transform:scale(1);}}
+
+/* Fancy body text using Cormorant Garamond */
+.act-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;
+  font-weight:600;
+  color:#f8f4ff;
+  line-height:1.6;
+  position:relative;z-index:1;
+  letter-spacing:.3px;
+}
+
+
+
+/* Modal button — no clay filter */
+.modal-btn{
+  background:
+    radial-gradient(circle at 35% 28%,rgba(255,255,255,.25) 0%,transparent 45%),
+    linear-gradient(135deg,#60b8ff,#1e6fff,#8040ff);
+  border:0;border-radius:50px;color:#fff8f0;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:1rem;letter-spacing:1px;
+  padding:11px 28px;cursor:pointer;width:100%;
+  box-shadow:0 5px 0 #0a2080,inset 0 2px 6px rgba(255,255,255,.2),0 0 0 2px #0a1060;
+  transition:all .15s;touch-action:manipulation;
+  /* NO clay filter */
+}
+.modal-btn:hover,.modal-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0a2080,inset 0 2px 6px rgba(255,255,255,.2);}
+
+/* ── CONFETTI ── */
+.cfti{
+  position:fixed;pointer-events:none;z-index:999;
+  animation:cfFall var(--dur,1.5s) ease-in var(--delay,0s) forwards;
+}
+@keyframes cfFall{
+  0%{transform:translate(0,0) rotate(0deg);opacity:1;}
+  100%{transform:translate(var(--tx,0px),320px) rotate(720deg);opacity:0;}
+}
+
+/* ── SLOT CAPSULE ── */
+.slot-cap{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  cursor:pointer;z-index:30;touch-action:manipulation;
+}
+.slot-cap-inner{
+  width:34px;height:34px;
+  animation:sBounce .5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes sBounce{
+  from{transform:translateY(-55px) scale(.4);opacity:0;}
+  to{transform:translateY(0) scale(1);opacity:1;}
+}
+
+/* ── FLYING CAPSULE ── */
+.fly-cap{position:fixed;pointer-events:none;z-index:500;width:44px;height:44px;transition:none;}
+
+/* ── MOBILE TWEAKS ── */
+@media(max-width:380px){
+  .game{max-width:300px;}
+  .capsule-area{grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px 4px;}
+  .joy-base{width:52px;height:52px;}
+  .machine-base{padding:10px 12px 14px;}
+}
+@media(max-width:320px){
+  .capsule-area{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+
+<!-- SVG Filter for clay texture — only applied to structural shapes now -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="clay" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="soft-light" result="blended"/>
+      <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="game">
+  <div class="cabinet">
+
+    <!-- Antennas -->
+    <div class="antennas">
+      <div class="ant">
+        <div class="ant-ball y"></div>
+        <div class="ant-stick y"></div>
+      </div>
+      <div class="ant">
+        <div class="ant-ball p"></div>
+        <div class="ant-stick p"></div>
+      </div>
+    </div>
+
+    <!-- Head / marquee — clay filter removed -->
+    <div class="machine-head">
+      <div class="head-title">💙 Long-Distance Ideas 💙</div>
+      <div class="bulbs">
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+        <div class="bulb"></div>
+      </div>
+    </div>
+
+    <!-- Trapezoidal body -->
+    <div class="body-wrap">
+      <!-- Claw wrapper moved OUTSIDE glass-window so it overlays capsules -->
+      <div class="claw-wrapper" id="clawWrapper" style="position:absolute;top:0;">
+        <div class="claw-cable" id="clawCable"></div>
+        <div class="claw-head" id="clawHead">
+          <div class="claw-body"></div>
+          <div class="claw-arm left"></div>
+          <div class="claw-arm mid"></div>
+          <div class="claw-arm right"></div>
+        </div>
+      </div>
+
+      <div class="glass-window">
+
+        <!-- Stickers -->
+        <div class="stickers">
+          <span class="stk" style="top:10%;left:2%;--r:-14deg;--sw:3.5s;--sd:0s;">🌟</span>
+          <span class="stk" style="top:8%;right:2%;--r:12deg;--sw:4s;--sd:.6s;">♡</span>
+          <span class="stk" style="bottom:22%;left:1%;--r:-8deg;--sw:5s;--sd:1.1s;">🌙</span>
+          <span class="stk" style="bottom:20%;right:1%;--r:16deg;--sw:3.8s;--sd:.3s;">✿</span>
+          <span class="stk" style="top:46%;left:1%;--r:-18deg;--sw:4.5s;--sd:.8s;font-size:.9rem;">💫</span>
+          <span class="stk" style="top:42%;right:1%;--r:14deg;--sw:3.2s;--sd:1.4s;font-size:.9rem;">🎀</span>
+        </div>
+
+        <!-- Claw zone (rail only now — wrapper moved up) -->
+        <div class="claw-area" id="clawArea">
+          <div class="claw-rail"></div>
+        </div>
+
+        <!-- Capsule grid -->
+        <div class="capsule-area" id="capsuleArea"></div>
+
+        <!-- Prize chute -->
+        <div class="chute-row">
+          <div class="chute-lbl">✦ prize ▼</div>
+          <div class="prize-slot" id="prizeSlot"></div>
+        </div>
+
+      </div><!-- /glass-window -->
+    </div><!-- /body-wrap -->
+
+    <!-- Clay base — clay filter removed from base itself -->
+    <div class="machine-base">
+      <div class="counter">
+        <span class="lbl">GRABS</span>
+        <span class="val" id="grabCount">00</span>
+      </div>
+      <div class="joy-area">
+        <div class="joy-base" id="joystick">
+          <!-- Tick marks ring (rotates) -->
+          <svg class="joy-ticks" style="position:absolute;inset:0;width:70px;height:70px;" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+            <!-- 12 tick marks around perimeter -->
+            <g stroke="#b8a8ff" stroke-width="2.5" stroke-linecap="round" opacity="0.85">
+              <line x1="35" y1="2"  x2="35" y2="8"  transform="rotate(0   35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(30  35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(60  35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="8"  transform="rotate(90  35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(120 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(150 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="8"  transform="rotate(180 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(210 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(240 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="8"  transform="rotate(270 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(300 35 35)"/>
+              <line x1="35" y1="2"  x2="35" y2="6"  transform="rotate(330 35 35)"/>
+            </g>
+          </svg>
+          <!-- Main button face SVG -->
+          <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg" width="70" height="70">
+            <defs>
+              <radialGradient id="joyOuter" cx="40%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#c8bcff"/>
+                <stop offset="45%" stop-color="#8a7de8"/>
+                <stop offset="100%" stop-color="#4a3aaa"/>
+              </radialGradient>
+              <radialGradient id="joyInner" cx="42%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#4060e0"/>
+                <stop offset="50%" stop-color="#251A66"/>
+                <stop offset="100%" stop-color="#150e40"/>
+              </radialGradient>
+              <radialGradient id="joyOvalGrad" cx="38%" cy="30%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="35%" stop-color="#d0d8ff"/>
+                <stop offset="100%" stop-color="#7080e0"/>
+              </radialGradient>
+              <filter id="joyGlow">
+                <feGaussianBlur stdDeviation="1.2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Outer periwinkle ring -->
+            <circle cx="35" cy="35" r="32" fill="url(#joyOuter)"/>
+            <!-- Black ring -->
+            <circle cx="35" cy="35" r="26" fill="#0a0614"/>
+            <!-- Blue face -->
+            <circle cx="35" cy="35" r="22" fill="url(#joyInner)"/>
+            <!-- White oval / capsule -->
+            <g class="joy-oval">
+              <ellipse cx="35" cy="35" rx="9" ry="16" fill="url(#joyOvalGrad)" transform="rotate(-18 35 35)"/>
+              <!-- Shine streak on oval -->
+              <ellipse cx="32" cy="28" rx="3" ry="6" fill="rgba(255,255,255,0.55)" transform="rotate(-18 32 28)"/>
+            </g>
+            <!-- Small glint on blue face -->
+            <ellipse cx="27" cy="27" rx="4" ry="2.5" fill="rgba(255,255,255,0.18)" transform="rotate(-30 27 27)"/>
+            <!-- Outer ring highlight arc -->
+            <path d="M 18 20 A 20 20 0 0 1 50 18" stroke="rgba(220,210,255,0.45)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <button class="rst-btn" id="resetBtn"><span style="color:#003555;letter-spacing:2px;display:block;font-size:.48rem;">RESET</span><span style="font-size:1.2rem;color:#003555;font-family:'Courier New',monospace;font-weight:bold;">↺</span></button>
+    </div>
+
+  </div><!-- /cabinet -->
+
+  <!-- Status -->
+  <div class="status">
+    <span class="status-txt" id="statusTxt">🕹️ ready~</span>
+  </div>
+
+</div><!-- /game -->
+
+<!-- Modal — NO clay filter -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal-card">
+    <div class="modal-cap" id="mCap"></div>
+    <div class="modal-title">a little date idea~</div>
+    <div class="modal-box">
+      <span class="act-num" id="aNum"></span>
+      <span class="act-icon" id="aIcon"></span>
+      <div class="act-text" id="aTxt"></div>
+    </div>
+    <button class="modal-btn" id="modalBtn">💙 let's do it! 💙</button>
+  </div>
+</div>
+
+<script>
+/* ═══ DATA ═══ */
+const acts=[
+  {id:1,  text:"Watch a movie together at the same time.",                                                   icon:"🎬",color:"#ff6eb4"},
+  {id:2,  text:"Send each other super short, fun voice messages.",                                          icon:"🎙️",color:"#ffe066"},
+  {id:3,  text:"Make a playlist for each other (max 5 songs).",                                             icon:"🎵",color:"#00f5c8"},
+  {id:4,  text:"Ask each other weird/random questions.",                                                    icon:"🤔",color:"#c57bff"},
+  {id:5,  text:"Daily photo challenge.",                                                                    icon:"📸",color:"#ff9c54"},
+  {id:6,  text:"Photo challenge: pictures of objects with a specific color.",                               icon:"🌈",color:"#1e8fff"},
+  {id:7,  text:"30-second drawing challenge on your phone, then guess what was drawn.",                     icon:"🎨",color:"#ff5577"},
+  {id:8,  text:"30-day challenge to learn a new skill together.",                                           icon:"🌱",color:"#00e8aa"},
+  {id:9,  text:"Listen to a 20-min podcast, then voice-message or chat about it.",                         icon:"🎧",color:"#c57bff"},
+  {id:10, text:"Reverse teaching: learn something for 30 min, then explain it to the other person.",       icon:"🧠",color:"#ff6eb4"},
+  {id:11, text:"Cook the same meal at the same time.",                                                      icon:"🍳",color:"#ff9c54"},
+];
+const capColors=["#ff6eb4","#ffe066","#00f5c8","#c57bff","#ff9c54","#1e8fff","#ff5577","#7fd4ff","#ff6eb4","#ffe066","#00e8aa","#c57bff","#ff9c54","#1e8fff","#ff5577","#7fd4ff"];
+const sparkles=["✦","★","✿","♡","☆","◈","✹","❋"];
+
+/* ═══ STATE ═══ */
+let grabbed=0,isAnim=false,prize=null,capsEls=[],slotEl=null;
+let pendingPrize=false; // blocks new grabs until popup opened
+let lastStatus=''; // track last status message to avoid repeats
+
+/* ═══ AUDIO ═══ */
+let aCtx=null;
+const ac=()=>{if(!aCtx)aCtx=new(window.AudioContext||window.webkitAudioContext)();return aCtx;};
+const osc=(freq,type,dur,vol=.08,t=0)=>{
+  try{
+    const c=ac(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(0,c.currentTime+t);
+    g.gain.linearRampToValueAtTime(vol,c.currentTime+t+.04);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+dur);
+    o.start(c.currentTime+t);o.stop(c.currentTime+t+dur+.05);
+  }catch(e){}
+};
+const sndWhirr=()=>{
+  try{const c=ac(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);o.type='sawtooth';
+    o.frequency.setValueAtTime(260,c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(100,c.currentTime+.8);
+    g.gain.setValueAtTime(.06,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.8);
+    o.start();o.stop(c.currentTime+.8);}catch(e){}
+};
+const sndGrab=()=>{[200,320,450].forEach((f,i)=>osc(f,'sine',.28,.09,i*.05));};
+const sndDrop=()=>{
+  try{const c=ac(),o=c.createOscillator(),g=c.createGain();
+    o.connect(g);g.connect(c.destination);o.type='sine';
+    o.frequency.setValueAtTime(600,c.currentTime);
+    o.frequency.exponentialRampToValueAtTime(160,c.currentTime+.3);
+    g.gain.setValueAtTime(.13,c.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);
+    o.start();o.stop(c.currentTime+.4);}catch(e){}
+};
+const sndOpen=()=>{[500,700,900,1200].forEach((f,i)=>osc(f,'sine',.22,.1,i*.08));};
+
+/* ═══ SVG CAPSULE ═══ */
+function mkCap(color,sz=56,shine=true){
+  const i1='c'+Math.random().toString(36).slice(2);
+  const i2='s'+Math.random().toString(36).slice(2);
+  const i3='r'+Math.random().toString(36).slice(2);
+  const c2=lgt(color,45),c3=drk(color,35);
+  return`<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}">
+    <defs>
+      <radialGradient id="${i1}" cx="35%" cy="30%" r="72%">
+        <stop offset="0%" stop-color="${c2}"/>
+        <stop offset="48%" stop-color="${color}"/>
+        <stop offset="100%" stop-color="${c3}"/>
+      </radialGradient>
+      <radialGradient id="${i2}" cx="33%" cy="26%" r="42%">
+        <stop offset="0%" stop-color="rgba(255,255,255,.7)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </radialGradient>
+      <radialGradient id="${i3}" cx="50%" cy="85%" r="35%">
+        <stop offset="0%" stop-color="rgba(0,0,0,.28)"/>
+        <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+      </radialGradient>
+    </defs>
+    <circle cx="30" cy="30" r="27" fill="${c3}" opacity=".4"/>
+    <circle cx="30" cy="30" r="26" fill="url(#${i1})"/>
+    <circle cx="30" cy="30" r="26" fill="url(#${i3})"/>
+    <ellipse cx="30" cy="30" rx="26" ry="3.5" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.25)" stroke-width=".6"/>
+    ${shine?`<circle cx="30" cy="30" r="26" fill="url(#${i2})"/>`:''}
+    <ellipse cx="21" cy="17" rx="7" ry="4.5" fill="rgba(255,255,255,.38)" transform="rotate(-22 21 17)"/>
+    <text x="30" y="36" text-anchor="middle" font-size="13" opacity=".55">✦</text>
+  </svg>`;
+}
+const lgt=(h,a)=>'#'+[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)].map(v=>Math.min(255,v+a).toString(16).padStart(2,'0')).join('');
+const drk=(h,a)=>'#'+[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)].map(v=>Math.max(0,v-a).toString(16).padStart(2,'0')).join('');
+
+/* ═══ BUILD GRID ═══ */
+function buildGrid(){
+  const area=document.getElementById('capsuleArea');
+  area.innerHTML='';capsEls=[];
+  for(let i=0;i<16;i++){
+    const actIdx=i<11?i:null;
+    const col=capColors[i%capColors.length];
+    const el=document.createElement('div');
+    el.className='capsule';
+    el.dataset.a=actIdx!==null?actIdx:'';
+    el.dataset.c=col;
+    el.innerHTML=`<div class="capsule-inner">
+      <div class="capsule-svg">${mkCap(col)}</div>
+      <div class="capsule-sparkle">${sparkles[i%sparkles.length]}</div>
+    </div>`;
+    area.appendChild(el);capsEls.push(el);
+  }
+}
+
+/* ═══ STARFIELD ═══ */
+function buildStars(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');s.className='star';
+    const z=Math.random()*2.2+.4;
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${2+Math.random()*4}s;--delay:-${Math.random()*5}s;--o:${.3+Math.random()*.7}`;
+    c.appendChild(s);
+  }
+}
+
+/* ═══ STATUS (no repeats) ═══ */
+function setStatus(m){
+  if(m===lastStatus)return;
+  lastStatus=m;
+  const el=document.getElementById('statusTxt');
+  el.style.animation='none';
+  setTimeout(()=>{el.textContent=m;el.style.animation='sPop .3s ease';},10);
+}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ═══ CLAW POSITION HELPERS ═══ */
+function getBodyWrap(){return document.querySelector('.body-wrap');}
+
+/* Get claw max drop distance — from top of body-wrap to bottom of capsule area */
+function getMaxClawDrop(){
+  const bw=getBodyWrap();
+  const ca=document.getElementById('capsuleArea');
+  const bwRect=bw.getBoundingClientRect();
+  const caRect=ca.getBoundingClientRect();
+  // claw needs to reach the capsules: distance from top of body-wrap to bottom of claw-area + some extra
+  const clawAreaEl=document.getElementById('clawArea');
+  const clawAreaRect=clawAreaEl.getBoundingClientRect();
+  // drop = from claw-area bottom to mid of capsule-area
+  const capMidY=caRect.top+caRect.height*0.4;
+  const dropFrom=clawAreaRect.bottom;
+  return Math.max(60, capMidY-dropFrom+18);
+}
+
+/* ═══ GRAB ═══ */
+async function doGrab(){
+  if(isAnim)return;
+
+  // Block grab if there's an unopened prize
+  if(pendingPrize){
+    const slot=document.getElementById('prizeSlot');
+    slot.classList.add('pulse-reminder');
+    setTimeout(()=>slot.classList.remove('pulse-reminder'),1500);
+    setStatus('✨ open your capsule first~');
+    return;
+  }
+
+  const avail=capsEls.filter(c=>!c.classList.contains('empty')&&!c.classList.contains('grabbed'));
+  if(!avail.length){setStatus('🎊 all done~ tap ↺ to replay!');return;}
+  isAnim=true;
+  const joy=document.getElementById('joystick');
+  joy.classList.add('disabled','active');
+
+  const tgt=avail[Math.floor(Math.random()*avail.length)];
+  const cw=document.getElementById('clawWrapper');
+
+  // Position claw horizontally over target
+  const bodyWrap=getBodyWrap();
+  const bwRect=bodyWrap.getBoundingClientRect();
+  const tBcr=tgt.getBoundingClientRect();
+  const pct=((tBcr.left+tBcr.width/2-bwRect.left)/bwRect.width)*100;
+
+  sndWhirr();
+  setStatus('🤖 moving~');
+  cw.style.transition='left .65s cubic-bezier(.4,0,.2,1)';
+  cw.style.left=`${pct}%`;
+  await wait(750);
+
+  // Extend claw down into the capsule area
+  const cable=document.getElementById('clawCable');
+  const head=document.getElementById('clawHead');
+  setStatus('⬇️');
+  const dropAmt=getMaxClawDrop();
+  cable.style.transition='height .42s cubic-bezier(.4,0,.2,1)';
+  cable.style.height=`${dropAmt}px`;
+  await wait(480);
+
+  sndGrab();setStatus('🦾 gotcha!');
+  head.classList.add('grabbing');await wait(380);
+
+  tgt.classList.add('grabbed');
+  Object.assign(tgt.style,{opacity:'.15',transform:'scale(.5)',transition:'all .3s ease'});
+
+  cable.style.height='14px';await wait(480);
+  head.classList.remove('grabbing');
+  setStatus('🎁');
+  cw.style.left='85%';await wait(680);
+  sndDrop();
+  await flyToSlot(tgt);
+  tgt.style.opacity='.08';tgt.style.transform='scale(.3)';
+  cable.style.height='14px';cw.style.left='50%';
+
+  grabbed++;document.getElementById('grabCount').textContent=String(grabbed).padStart(2,'0');
+
+  const actIdx=tgt.dataset.a!==''?parseInt(tgt.dataset.a):null;
+  const act=actIdx!==null?acts[actIdx]:acts[Math.floor(Math.random()*acts.length)];
+  prize=act;
+  pendingPrize=true;
+  setStatus('✨ open your capsule~');
+  showInSlot(act);
+  await wait(200);
+  isAnim=false;
+  joy.classList.remove('disabled','active');
+}
+
+async function flyToSlot(el){
+  const col=el.dataset.c||'#1e6fff';
+  const fBcr=el.getBoundingClientRect();
+  const sBcr=document.getElementById('prizeSlot').getBoundingClientRect();
+  const fly=document.createElement('div');
+  fly.className='fly-cap';fly.innerHTML=mkCap(col,44);
+  fly.style.cssText=`left:${fBcr.left+fBcr.width/2-22}px;top:${fBcr.top+fBcr.height/2-22}px;position:fixed;z-index:500;pointer-events:none;width:44px;height:44px;transition:none;`;
+  document.body.appendChild(fly);
+  await wait(16);
+  fly.style.transition='left .58s cubic-bezier(.5,0,.5,1),top .58s cubic-bezier(.5,0,.5,1),transform .58s ease';
+  fly.style.left=`${sBcr.left+sBcr.width/2-22}px`;
+  fly.style.top=`${sBcr.top+sBcr.height/2-22}px`;
+  fly.style.transform='scale(.5) rotate(360deg)';
+  await wait(620);fly.remove();
+}
+
+function showInSlot(act){
+  const slot=document.getElementById('prizeSlot');slot.innerHTML='';
+  const wrap=document.createElement('div');wrap.className='slot-cap';
+  const inner=document.createElement('div');inner.className='slot-cap-inner';
+  inner.innerHTML=mkCap(act.color,34);
+  wrap.appendChild(inner);slot.appendChild(wrap);slotEl=wrap;
+  const open=()=>{if(prize)openPrize(prize);};
+  wrap.addEventListener('click',open);
+  wrap.addEventListener('touchend',e=>{e.preventDefault();open();});
+}
+
+function openPrize(act){
+  sndOpen();spawnConfetti();prize=null;
+  document.getElementById('aNum').textContent=act.id;
+  document.getElementById('aIcon').textContent=act.icon;
+  document.getElementById('aTxt').textContent=act.text;
+  document.getElementById('mCap').innerHTML=mkCap(act.color,80);
+  document.getElementById('modalBg').classList.add('on');
+  const slot=document.getElementById('prizeSlot');
+  if(slotEl){slotEl.remove();slotEl=null;}slot.innerHTML='';
+}
+
+function closeModal(){
+  document.getElementById('modalBg').classList.remove('on');
+  pendingPrize=false; // allow new grab now
+  const avail=capsEls.filter(c=>!c.classList.contains('empty')&&!c.classList.contains('grabbed'));
+  if(avail.length){
+    setStatus(`💙 ${avail.length} left~`);
+  }else{
+    setStatus('🎊 all done~ tap ↺!');
+  }
+}
+
+function spawnConfetti(){
+  const cols=['#ff6eb4','#ffe066','#00f5c8','#c57bff','#ff9c54','#1e6fff','#ff5577','#7fd4ff'];
+  for(let i=0;i<42;i++){
+    const p=document.createElement('div');p.className='cfti';
+    const sx=window.innerWidth/2+(Math.random()-.5)*200;
+    const tx=(Math.random()-.5)*380;
+    p.style.cssText=`left:${sx}px;top:${window.innerHeight*.38}px;background:${cols[i%cols.length]};--tx:${tx}px;--dur:${.8+Math.random()*1.2}s;--delay:${Math.random()*.4}s;width:${4+Math.random()*7}px;height:${4+Math.random()*7}px;border-radius:${Math.random()>.5?'50%':'2px'};`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),2500);
+  }
+}
+
+function resetGame(){
+  if(isAnim)return;
+  grabbed=0;prize=null;pendingPrize=false;lastStatus='';
+  document.getElementById('grabCount').textContent='00';
+  document.getElementById('modalBg').classList.remove('on');
+  document.getElementById('prizeSlot').innerHTML='';slotEl=null;
+  const cw=document.getElementById('clawWrapper');
+  cw.style.transition='none';cw.style.left='50%';
+  document.getElementById('clawCable').style.height='14px';
+  buildGrid();setStatus('🕹️ ready~');
+  isAnim=false;
+  const joy=document.getElementById('joystick');
+  joy.classList.remove('disabled','active');
+}
+
+/* ═══ INIT ═══ */
+buildStars();buildGrid();
+
+const joy=document.getElementById('joystick');
+joy.addEventListener('click',doGrab);
+joy.addEventListener('touchend',e=>{e.preventDefault();doGrab();});
+
+const rst=document.getElementById('resetBtn');
+rst.addEventListener('click',resetGame);
+rst.addEventListener('touchend',e=>{e.preventDefault();resetGame();});
+
+const mbtn=document.getElementById('modalBtn');
+mbtn.addEventListener('click',closeModal);
+mbtn.addEventListener('touchend',e=>{e.preventDefault();closeModal();});
+
+document.getElementById('modalBg').addEventListener('click',e=>{
+  if(e.target===document.getElementById('modalBg'))closeModal();
+});
+</script>
+</body>
+</html>
